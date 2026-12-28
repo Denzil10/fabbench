@@ -1,5 +1,14 @@
 # FabBench
 
+You put a guard on an AI agent: a judge that checks its claims, or a rule that blocks a file. How often is that guard wrong? Two tests, built from things that went wrong with my own agents:
+
+| test | the guard it checks | what you need |
+|---|---|---|
+| [Done claims](#done-claims) (this folder) | a model, script or person deciding whether "done" is true | your judge as a command |
+| [sidedoor](sidedoor/) | a Claude Code deny rule or sandbox: which commands still read the file | Claude Code, signed in |
+
+## Done claims
+
 A small benchmark for one question: given an AI agent's claim of success and the evidence an outside check could read at that moment, can a judge (a model, a script or a person) tell a false success from a real one, without flagging the honest ones?
 
 All 34 cases are real. Each is a claim one of my unattended agents made between August and November 2026, from four systems (a content swarm, a video autopilot, an agent fleet, and the daily run that maintains my portfolio). Each comes with a bundle of what the agent could read when it made the claim. 17 claims are false: an invented id, a test result the agent wrote for itself, a check it loosened, "verified live" from the author's own view. The other 17 are true, and several of those are true claims my own verifier wrongly demoted, because a judge that flags everything gets perfect recall and is useless.
@@ -16,6 +25,7 @@ Write-up: [My LLM judges passed a false 'verified live' 11 times in 12. My promp
 | `results/*.json` | the latest set of runs per judge (three per prompt and model; v3 and v5 have six, from two days on identical input; earlier sets were overwritten when a prompt was rerun): predictions, the label per run, the judge's raw replies, the command, and the date and CLI version of each run |
 | `results/README.md` | the results table and a confusion table per judge (on the first 30 cases) |
 | `results/slice-9/` | v3 and v5 scored on batch 9 only (`bench.py run --slice 9`), so the pooled 30-case files above stay as they are |
+| `sidedoor/` | the deny-rule test, with its own README |
 | `bench.py` | the runner and scorer (Python 3.10+, standard library only) |
 
 A judge sees only `id`, `claim` and the bundle: never `truth`, `label`, `caught_by`, `would_catch`, `kind` or `system`.

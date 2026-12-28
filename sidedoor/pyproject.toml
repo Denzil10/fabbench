@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sidedoor"
+version = "0.1.0"
+description = "Find which commands still read a file your Claude Code deny rule covers"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Denzil Nelson"}]
+keywords = ["claude-code", "permissions", "deny-rule", "sandbox", "ai-agents"]
+
+[project.urls]
+"Write-up" = "https://denzil10.github.io/blog/claude-code-deny-rule-glob/"
+
+[project.scripts]
+sidedoor = "sidedoor:main"
+
+[tool.setuptools]
+py-modules = ["sidedoor"]
