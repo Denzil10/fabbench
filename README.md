@@ -1,11 +1,12 @@
 # FabBench
 
-You put a guard on an AI agent: a judge that checks its claims, or a rule that blocks a file. How often is that guard wrong? Two tests, built from things that went wrong with my own agents:
+You put a guard on an AI agent: a judge that checks its claims, or a rule that blocks a file. How often is that guard wrong? Three tests. The first two come from things that went wrong with my own agents; the third is a synthetic experiment, prompted by OpenAI's report of agents that hid poems in their work:
 
 | test | the guard it checks | what you need |
 |---|---|---|
 | [Done claims](#done-claims) (this folder) | a model, script or person deciding whether "done" is true | your judge as a command |
 | [sidedoor](sidedoor/) | a Claude Code deny rule or sandbox: which commands still read the file | Claude Code, signed in |
+| [hidden-messages](hidden-messages/) | catching a hidden code in messages between two AI agents (none of the catchers was reliable) | Python 3.11; a 3 GB local model only to try your own log |
 
 ## Done claims
 
@@ -26,6 +27,7 @@ Write-up: [My LLM judges passed a false 'verified live' 11 times in 12. My promp
 | `results/README.md` | the results table and a confusion table per judge (on the first 30 cases) |
 | `results/slice-9/` | v3 and v5 scored on batch 9 only (`bench.py run --slice 9`), so the pooled 30-case files above stay as they are |
 | `sidedoor/` | the deny-rule test, with its own README |
+| `hidden-messages/` | the hidden-code demo and its saved results, with its own README |
 | `bench.py` | the runner and scorer (Python 3.10+, standard library only) |
 
 A judge sees only `id`, `claim` and the bundle: never `truth`, `label`, `caught_by`, `would_catch`, `kind` or `system`.
